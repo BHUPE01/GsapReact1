@@ -12,7 +12,7 @@ const App = () => {
       delay:1
     })
 
-    */
+    
 
     const gsapRef=useRef()
 
@@ -23,6 +23,37 @@ const App = () => {
       delay:1
       })
     })
+      */
+/*
+    if we want to anmate paritclur div
+    useGSAP(()=>{
+      gsap.from(boxRef,{
+        rotate:360,         // without reff 
+        delay:1,
+        duration:1
+      })
+    },{scope:".container"})
+
+
+    useGSAP(()=>{
+      gsap.from(boxRef.current,{
+        rotate:360,           // with reff
+        delay:1,
+        duration:1
+      })
+})
+    */
+const container=useRef()
+
+useGSAP(()=>{
+      gsap.from(boxRef.current,{
+        rotate:360,
+        delay:1,
+        duration:1
+      })
+    },{scope:".container"})
+
+
 
   })
   return (
@@ -37,9 +68,9 @@ const App = () => {
 */}
 
   <div>
-      <div className="container">
+      <div   className="container">  {/* <div  ref={container} className="container"></div>}*/}
         <div className="circle"></div>
-        <div className="box"></div>
+        <div ref={boxRef} className="box"></div>
       </div>
 
       <div className="kuch">
